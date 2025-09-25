@@ -1,4 +1,5 @@
 const mongoose=require('mongoose')
+const slugify = require('slugify');
 const tourSchema= new mongoose.Schema({
     name:{
         type:String,
@@ -49,12 +50,65 @@ const tourSchema= new mongoose.Schema({
         default:Date.now(),
         select:false
     },
-    startDates:[Date]
+    startDates:[Date],
+    startLocation:{
+        type:{
+            type:String,
+            default:'Point',
+            enum:['Point']
     
-    
-    
-    
+        },coordinates:[Number],
+        address:String,
+        description:String
+    },
+    slug:{
+        type:String
+    },locations:[{
+        type:{
+            type:String,
+            default:'Point',
+            enum:['Point']     
+        },coordinates:[Number],
+        address:String,
+        description:String,
+        day:Number
+    }],
+    guides:[{
+        type:mongoose.Schema.ObjectId,
+        ref:'User'
+    }]
 
+},{
+    toJSON:{virtuals:true},
+    toObject:{virtuals:true}
 });
+
+// this is embedding this is avoided
+// tourSchema.pre('save',async function(next){
+// const guidesPromises=this.guide.map(async id =>await User.findById(id))
+// this.guides=await promise.all(guidesPromises)
+
+//     next();
+// })
+tourSchema.pre('save', function(next) {
+    this.slug = slugify(this.name, { lower: true });
+    next();
+  });
+
+tourSchema.virtual('reviews',{
+    ref:'Review',
+    foreignField:'tour',
+    localField:'_id'
+})
+
+tourSchema.pre(/^find/,function(next){
+    this.populate({
+        path:'guides',
+        select:'-__v -passwordChangedAt'
+
+    })
+    next();
+})
+
 const Tour=mongoose.model('Tour',tourSchema)
 module.exports=Tour
