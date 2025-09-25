@@ -24,7 +24,7 @@
   "description": "learning amd practicing node",
   "main": "app.js",
   "scripts": {
-    "start": "nodemon server.js",
+    "start": "node server.js",
     "watch:js": "parcel watch ./public/js/index1.js --out-dir ./public/js --out-file bundle.js",
     "build:js": "parcel build ./public/js/index1.js --out-dir ./public/js --out-file bundle.js"
 
@@ -33,5 +33,10 @@
   "license": "ISC",
   "devDependencies": {
     "parcel-bundler": "^1.12.5"
-  }
+  },
+    "engines": {
+      "node": ">=10.0.0"
+
+    }
+  
 }
