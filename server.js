@@ -9,7 +9,7 @@ dotenv.config({path:'./config.env'})
 DB=process.env.DB.replace('<db_password>',process.env.DB_PASSWORD)
 mongoose.connect(DB,).then(()=>console.log("db connected successfully)"))
 
-port=7000
+port=process.env.PORT ||7000
 app.listen(port,()=>{
     console.log(`running on the port ${port}`)
 })
