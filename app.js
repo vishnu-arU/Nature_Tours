@@ -10,6 +10,7 @@ const path=require('path')
 const rateLimt=require('express-rate-limit')
 const mongoSantize=require('express-mongo-sanitize')
 const xss=require('xss')
+const compression=require('compression')
 
 const helmet=require('helmet')
 
@@ -72,6 +73,9 @@ app.use(express.json());
 // data sanitization
 // app.use(mongoSantize());
 // app.use(xss())
+
+app.use(compression())
+
 
 app.use((req,res,next)=>{
   req.requestTime=new Date().toISOString();
