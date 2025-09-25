@@ -22,7 +22,7 @@
   "name": "practice",
   "version": "1.0.0",
   "description": "learning amd practicing node",
-  "main": "app.js",
+  "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "watch:js": "parcel watch ./public/js/index1.js --out-dir ./public/js --out-file bundle.js",
